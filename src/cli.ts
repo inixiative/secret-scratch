@@ -15,7 +15,7 @@ Pass secrets to coding agents as $$value without the LLM or transcript seeing th
 
 Usage:
   secret-scratch [options] -- <acp-agent-command> [args...]
-  secret-scratch mcp --dir <path> --thread <id> [--cwd <path>]
+  secret-scratch mcp [--dir <path>] [--thread <id>] [--cwd <path>] [--allow-cross-thread]
   secret-scratch list [--dir <path>] [--thread <id>]
   secret-scratch clear <thread> [--dir <path>]
 
@@ -24,6 +24,7 @@ Options:
   --private <glob>      Extra private path glob to block (repeatable)
   --no-lift-shaped      Only lift explicit $$value markers (skip shaped token auto-lift)
   --no-scrub            Disable scrubbing held values from agent output updates
+  --allow-cross-thread  Allow reading/consuming secrets across threads (mcp subcommand)
   -v, --version         Print version
   -h, --help            Print help
 `;
