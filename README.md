@@ -22,6 +22,14 @@ Agent gets:     { ok: true, exitCode: 0, consumed: false }
 Agent tries:    cat .env.local  ->  BLOCKED (.env.local is private: it is never read, searched or printed...)
 ```
 
+## The goal: make the safe way the easy way
+
+People paste keys into agent chats because doing it properly is a hassle. Once pasted, the key sits in the model provider's logs, the transcript and the tool output. `secret-scratch` makes avoiding that cost two characters: type `$$` before the value and carry on. The agent still gets the job done, without the key.
+
+**Judge it on two questions:** does the key stay out of the model's context, transcripts and logs in everyday use, and is it easy enough that you use it every time?
+
+**It is not a vault or a sandbox.** An agent with a shell and your user account can find a secret if it sets out to, and this tool doesn't claim otherwise. The path blocks and output scrubbing are there to catch accidents, such as an agent running `cat .env.local` while debugging. A change that closes a deliberate workaround but makes the tool harder to use works against the goal. If you need to contain an agent you don't trust, see [Security boundaries](#security-boundaries).
+
 ## Three ways to integrate
 
 | Surface | Entry point | Purpose |
@@ -249,7 +257,7 @@ All exports come from the single root entry `@inixiative/secret-scratch`:
 
 ## Security boundaries
 
-- **Stops accidental exposure to LLMs, transcripts, and tool logs.** Lifted secrets never enter model context, prompt caches, or downstream session transcripts.
+- **Stops accidental exposure to LLMs, transcripts, and tool logs.** This is [the goal](#the-goal-make-the-safe-way-the-easy-way); the limits below are deliberate, not gaps to close. Lifted secrets never enter model context, prompt caches, or downstream session transcripts.
 - **On-disk pads are `0600` plaintext in a `0700` directory.** Files live under `~/.secret-scratch/<thread>.pad` until consumed or cleared with `secret-scratch clear <thread>`. This guards against LLM and transcript leaks, not another process running as your OS user.
 - **Not a standalone sandbox against a hostile model.** If a downstream agent runs local subprocesses directly without routing through ACP `session/request_permission` or `terminal/create`, the ACP proxy cannot intercept those calls. Likewise, an untrusted model allowed arbitrary `secret_pipe` commands could write `stdin` to an untracked file or encode bytes in the exit code. Against untrusted models, combine `secret-scratch` with an OS sandbox or a harness that routes every tool call through `privatePathGate` and restricts pipe commands.
 - **Multi-line secrets outside PEM.** Pass arbitrary multi-line secrets other than PEM private keys through a file or env key rather than `$$` markers.
