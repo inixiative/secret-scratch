@@ -270,6 +270,10 @@ All exports come from the single root entry `@inixiative/secret-scratch`:
 
 Extracted from [Foundry](https://inixiative.com/foundry/), a source-available (BSL 1.1) local agent harness built by [inixiative](https://inixiative.com).
 
+## Contributing
+
+Contributions are welcome. Read the [contributing guide](https://github.com/inixiative/.github/blob/main/CONTRIBUTING.md) before you open a pull request. Aron Greenspan and the inixiative project own all inixiative work, and merged contributions become theirs under the contributor agreement.
+
 ## License
 
 MIT
