@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.2",
-    "@inixiative/config": "^0.5.364",
+    "@inixiative/config": "^0.5.365",
     "@types/bun": "1.4.4",
     "@types/node": "^22.0.0",
     "lefthook": "2.1.9",
