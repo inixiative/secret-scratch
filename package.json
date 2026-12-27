@@ -1,6 +1,6 @@
 {
   "name": "@inixiative/secret-scratch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Pass secrets to coding agents as $$value without the LLM, transcript, or logs ever seeing them. Drop-in ACP middleware proxy, stdio MCP server, and zero-dependency TypeScript library.",
   "type": "module",
   "license": "MIT",
@@ -29,14 +29,15 @@
     }
   },
   "scripts": {
-    "prepare": "if git rev-parse --git-dir >/dev/null 2>&1; then lefthook install; fi",
+    "prepare": "if git rev-parse --git-dir >/dev/null 2>&1; then root=\"$(dirname \"$(git rev-parse --path-format=absolute --git-common-dir)\")\"; if [ -x \"$root/node_modules/.bin/lefthook\" ]; then (cd \"$root\" && ./node_modules/.bin/lefthook install); fi; fi && if git rev-parse --git-dir >/dev/null 2>&1 && [ -x node_modules/.bin/inixiative-config ]; then bun ./node_modules/.bin/inixiative-config standards; fi",
     "build": "rm -rf dist && tsup",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "check": "bun run typecheck && bun run lint && bun run test && bun run build",
-    "prepublishOnly": "bun run check"
+    "check": "inixiative-config bounded -- bun run check:all",
+    "prepublishOnly": "bun run check",
+    "check:all": "bun run typecheck && bun run lint && bun run test && bun run build"
   },
   "keywords": [
     "acp",
@@ -56,7 +57,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.2",
-    "@inixiative/config": "^0.5.237",
+    "@inixiative/config": "^0.5.362",
     "@types/bun": "1.4.4",
     "@types/node": "^22.0.0",
     "lefthook": "2.1.9",

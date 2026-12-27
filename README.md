@@ -262,7 +262,7 @@ All exports come from the single root entry `@inixiative/secret-scratch`:
 - **Not a standalone sandbox against a hostile model.** If a downstream agent runs local subprocesses directly without routing through ACP `session/request_permission` or `terminal/create`, the ACP proxy cannot intercept those calls. Likewise, an untrusted model allowed arbitrary `secret_pipe` commands could write `stdin` to an untracked file or encode bytes in the exit code. Against untrusted models, combine `secret-scratch` with an OS sandbox or a harness that routes every tool call through `privatePathGate` and restricts pipe commands.
 - **Multi-line secrets outside PEM.** Pass arbitrary multi-line secrets other than PEM private keys through a file or env key rather than `$$` markers.
 
-**Footprint (`v0.1.1`):** 2,438 lines (80.0 KB) of production TypeScript across 13 files in `src/`; 1,077 lines (41.1 KB) across 5 test files (45 tests, 194 `expect()` calls); 61.0 KB ESM library (`dist/index.js`) and 65.0 KB CLI (`dist/cli.js`) with zero runtime dependencies.
+**Footprint (`v0.1.2`):** 2,438 lines (80.0 KB) of production TypeScript across 13 files in `src/`; 1,077 lines (41.1 KB) across 5 test files (45 tests, 194 `expect()` calls); 61.0 KB ESM library (`dist/index.js`) and 65.0 KB CLI (`dist/cli.js`) with zero runtime dependencies.
 
 ## Documentation
 
