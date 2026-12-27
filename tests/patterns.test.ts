@@ -63,7 +63,7 @@ describe('shaped secret patterns', () => {
   });
 
   test('takes Kingdom and inixiative API tokens whole, and leaves lookalikes', () => {
-    const body = 'aB3_-'.repeat(8) + 'xY9';
+    const body = `${'aB3_-'.repeat(8)}xY9`;
     for (const token of [`kingdom_${body}`, `kingdom_run_${body}`, `kingdom_refresh_${body}`])
       expect(scrubSecrets(`use ${token} now`)).toEqual({
         text: 'use [REDACTED:kingdom-token] now',
