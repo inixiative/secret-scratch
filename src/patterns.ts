@@ -1,6 +1,13 @@
 import { SECRET_REFERENCE_PATTERN } from './refs';
 
 export const SHAPED_SECRETS: ReadonlyArray<readonly [RegExp, string]> = [
+  // Kingdom's run, refresh and Signet access tokens: the prefix and exactly 43 base64url characters.
+  [/\bkingdom_(?:run_|refresh_)?[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])/g, '[REDACTED:kingdom-token]'],
+  // inixiative API tokens: `<environment>_<owner model>_<48 hex>`.
+  [
+    /\b(?:local|pr|staging|prod|test)_(?:user|org|orgUser|space|spaceUser|integration)_[0-9a-f]{48}\b/g,
+    '[REDACTED:api-token]',
+  ],
   [/sk-ant-[A-Za-z0-9_-]{20,}/g, '[REDACTED:anthropic-key]'],
   // why: a Fly token is two words (`FlyV1 <body>`), and `$$` on its own lifts only the first
   [

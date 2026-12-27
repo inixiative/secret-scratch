@@ -62,6 +62,23 @@ describe('shaped secret patterns', () => {
     expect(out.text).not.toContain('topsecrettoken12345');
   });
 
+  test('takes Kingdom and inixiative API tokens whole, and leaves lookalikes', () => {
+    const body = 'aB3_-'.repeat(8) + 'xY9';
+    for (const token of [`kingdom_${body}`, `kingdom_run_${body}`, `kingdom_refresh_${body}`])
+      expect(scrubSecrets(`use ${token} now`)).toEqual({
+        text: 'use [REDACTED:kingdom-token] now',
+        hits: 1,
+      });
+    const hex = '0123456789abcdef'.repeat(3);
+    for (const token of [`prod_orgUser_${hex}`, `local_integration_${hex}`])
+      expect(scrubSecrets(`use ${token} now`)).toEqual({
+        text: 'use [REDACTED:api-token] now',
+        hits: 1,
+      });
+    for (const prose of ['kingdom_run_id', `kingdom_${body}longer`, 'prod_user_table'])
+      expect(scrubSecrets(prose).hits).toBe(0);
+  });
+
   const flyBody = `fm2_${'aB3+/_-='.repeat(5)},fm2_${'Zy9/+x'.repeat(6)}`;
 
   test('takes a whole Fly token, scheme word and every comma-joined part', () => {
